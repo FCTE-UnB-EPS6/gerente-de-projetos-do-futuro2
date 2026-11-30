@@ -1,0 +1,59 @@
+name: Deploy do frontend (GitHub Pages)
+
+# Publica o frontend em modo demonstração (dados de exemplo no navegador).
+# Para apontar para uma API real, defina a variável de repositório GPF_API_URL
+# (Settings › Secrets and variables › Actions › Variables) e o build usa VITE_API_MODE=http.
+on:
+  push:
+    branches: [main]
+    paths: ["frontend/**", ".github/workflows/pages.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    name: Build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - run: npm ci
+      - run: npm test
+      - name: Build
+        env:
+          VITE_API_MODE: ${{ vars.GPF_API_URL && 'http' || 'mock' }}
+          VITE_API_URL: ${{ vars.GPF_API_URL }}
+        run: npm run build
+      - uses: actions/configure-pages@v6
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: frontend/dist
+
+  deploy:
+    name: Publicar
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5

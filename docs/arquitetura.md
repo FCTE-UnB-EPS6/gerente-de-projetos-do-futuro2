@@ -27,5 +27,5 @@ As dependências apontam sempre para baixo. O domínio não conhece nem a API ne
 
 - Persistência (PostgreSQL + SQLAlchemy) em `infra/`, atrás de repositórios definidos no domínio
 - Agente de relatório de progresso com LLM (Claude), com avaliação automática (*evals*) na CI
-- Front-end (painel do projeto)
+- Front-end (painel do projeto): iniciado em `frontend/` (ver ADR 0004); falta a API cobrir as rotas do contrato
 - Observabilidade: logs estruturados e trilha de auditoria das decisões humanas

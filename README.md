@@ -23,7 +23,8 @@ O humano decide; os agentes preparam, verificam e alertam.
 | Domínio | Modelos puros em Python (sem dependência de framework) |
 | Qualidade | Ruff (lint + format), Mypy, Pytest + cobertura |
 | Segurança | CodeQL, Gitleaks, pip-audit, Dependabot, Trivy (imagem) |
-| Entrega | Docker + GitHub Actions |
+| Frontend | React 19 + TypeScript + Vite, TanStack Query, React Router (pasta `frontend/`) |
+| Entrega | Docker + GitHub Actions + GitHub Pages (frontend) |
 | Ambiente | Dev Container / GitHub Codespaces |
 
 ## Começando
@@ -49,6 +50,15 @@ docker build -t gpf .
 docker run -p 8000:8000 gpf
 ```
 
+### Frontend
+
+```bash
+make frontend-install
+make frontend-dev   # http://localhost:5173, com dados de exemplo no navegador
+```
+
+Detalhes, modos de dados (demonstração ou API) e o contrato com o backend em [frontend/README.md](frontend/README.md).
+
 ## Estrutura
 
 ```
@@ -56,6 +66,7 @@ src/gpf/
   api/          # camada HTTP (FastAPI)
   domain/       # entidades e regras de GP (projeto, riscos, estágios)
   agents/       # agentes de IA (contratos e implementações)
+frontend/       # painel web em React (ver frontend/README.md)
 tests/          # testes automatizados
 docs/           # arquitetura, ADRs e mapeamento PMBOK/PRINCE2/PM4R
 .github/        # CI/CD, segurança, templates e CODEOWNERS
