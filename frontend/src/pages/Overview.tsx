@@ -67,10 +67,10 @@ export function Overview() {
         }
       />
 
-      <section className="card assistant-cta" aria-labelledby="cta-gepe">
+      <section className="card assistant-cta" aria-labelledby="cta-gerf">
         <Avatar size={56} online />
         <div style={{ flex: '1 1 260px' }}>
-          <h2 id="cta-gepe">Fale com o {ASSISTANT_NAME}, seu gerente de projetos digital</h2>
+          <h2 id="cta-gerf">Fale com o {ASSISTANT_NAME}, o gerente do futuro</h2>
           <p className="small muted" style={{ margin: '4px 0 0' }}>
             Pergunte se o prazo de {formatDate(p.deadline)} está de pé, o que priorizar hoje ou quais riscos pedem decisão.
           </p>

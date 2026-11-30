@@ -6,13 +6,14 @@ import { createContext, useCallback, useContext, useEffect, useMemo, useRef, use
 import type { ChatMessage } from '../api/client';
 import { useApi } from '../hooks/gpf';
 
-export const ASSISTANT_NAME = 'Gepe';
+export const ASSISTANT_NAME = 'Gerf';
+export const ASSISTANT_TAGLINE = 'o gerente do futuro';
 
 export type ChatWindowState = 'closed' | 'open' | 'minimized';
 
 const WELCOME: ChatMessage = {
   role: 'assistant',
-  content: `Olá! Eu sou o ${ASSISTANT_NAME}, o gerente de projetos digital do GPF. Acompanho o cronograma, os riscos, o esforço e as propostas dos agentes deste projeto. Pergunte o que quiser ou escolha uma sugestão.`,
+  content: `Olá! Eu sou o ${ASSISTANT_NAME}, ${ASSISTANT_TAGLINE}: o gerente de projetos digital do GPF. Acompanho o cronograma, os riscos, o esforço e as propostas dos agentes deste projeto. Pergunte o que quiser ou escolha uma sugestão.`,
 };
 
 const WINDOW_KEY = 'gpf:chat-window';

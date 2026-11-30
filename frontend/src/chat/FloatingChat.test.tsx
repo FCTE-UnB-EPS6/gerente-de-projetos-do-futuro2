@@ -12,7 +12,7 @@ function renderAt(hash: string) {
 describe('chat flutuante', () => {
   it('começa fechado, só com o botão do avatar', async () => {
     renderAt('#/kanban');
-    expect(await screen.findByRole('button', { name: /Conversar com Gepe/ })).toBeInTheDocument();
+    expect(await screen.findByRole('button', { name: /Conversar com Gerf/ })).toBeInTheDocument();
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
   });
 
@@ -20,7 +20,7 @@ describe('chat flutuante', () => {
     const user = userEvent.setup();
     renderAt('#/');
     await user.click(await screen.findByRole('button', { name: 'Abrir chat' }));
-    const dialog = screen.getByRole('dialog', { name: /Chat com Gepe/ });
+    const dialog = screen.getByRole('dialog', { name: /Chat com Gerf/ });
     expect(within(dialog).getByLabelText('Sua pergunta')).toHaveFocus();
     await user.type(within(dialog).getByLabelText('Sua pergunta'), 'quais os riscos?{Enter}');
     expect(await within(dialog).findByText(/main e develop divergentes/)).toBeInTheDocument();
@@ -29,17 +29,17 @@ describe('chat flutuante', () => {
   it('minimiza, restaura e fecha', async () => {
     const user = userEvent.setup();
     renderAt('#/riscos');
-    await user.click(await screen.findByRole('button', { name: /Conversar com Gepe/ }));
+    await user.click(await screen.findByRole('button', { name: /Conversar com Gerf/ }));
     await user.click(screen.getByRole('button', { name: 'Minimizar chat' }));
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
     expect(screen.getByRole('region', { name: /minimizado/ })).toBeInTheDocument();
-    await user.click(screen.getByRole('button', { name: /Abrir conversa com Gepe/ }));
+    await user.click(screen.getByRole('button', { name: /Abrir conversa com Gerf/ }));
     expect(screen.getByRole('dialog')).toBeInTheDocument();
     await user.keyboard('{Escape}');
     expect(screen.getByRole('region', { name: /minimizado/ })).toBeInTheDocument();
     await user.click(screen.getByRole('button', { name: 'Fechar chat' }));
     expect(screen.queryByRole('region', { name: /minimizado/ })).not.toBeInTheDocument();
-    expect(screen.getByRole('button', { name: /Conversar com Gepe/ })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /Conversar com Gerf/ })).toBeInTheDocument();
   });
 
   it('a conversa continua na tela cheia e o flutuante some lá', async () => {
@@ -49,7 +49,7 @@ describe('chat flutuante', () => {
     await user.type(screen.getByLabelText('Sua pergunta'), 'tarefas da D06{Enter}');
     await within(screen.getByRole('dialog')).findByText(/Revisar PRs abertos da D06/);
     await user.click(screen.getByRole('button', { name: 'Abrir em tela cheia' }));
-    expect(await screen.findByRole('heading', { name: /Gepe, o gerente de projetos digital/ })).toBeInTheDocument();
+    expect(await screen.findByRole('heading', { name: /Gerf, o gerente do futuro/ })).toBeInTheDocument();
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
     expect(within(screen.getByRole('log')).getByText(/Revisar PRs abertos da D06/)).toBeInTheDocument();
   });
@@ -70,9 +70,9 @@ describe('chat flutuante', () => {
     expect(screen.getByText('digitando…')).toBeInTheDocument();
     release();
     expect(await screen.findByText('1 nova(s) mensagem(ns)')).toBeInTheDocument();
-    await user.click(screen.getByRole('button', { name: /Abrir conversa com Gepe/ }));
+    await user.click(screen.getByRole('button', { name: /Abrir conversa com Gerf/ }));
     await user.click(screen.getByRole('button', { name: 'Minimizar chat' }));
-    expect(screen.getByText('gerente digital')).toBeInTheDocument();
+    expect(screen.getByText("o gerente do futuro")).toBeInTheDocument();
   });
 
   it('lembra o estado da janela entre visitas', async () => {
