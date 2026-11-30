@@ -1,5 +1,6 @@
 import { HashRouter, Route, Routes } from 'react-router';
 import type { GpfApi } from './api/client';
+import { ChatProvider } from './chat/ChatProvider';
 import { Layout } from './components/Layout';
 import { GpfProvider } from './hooks/gpf';
 import { Assistant } from './pages/Assistant';
@@ -15,9 +16,11 @@ import { Stages } from './pages/Stages';
 export function App({ api }: { api: GpfApi }) {
   return (
     <GpfProvider api={api}>
-      <HashRouter>
-        <AppRoutes />
-      </HashRouter>
+      <ChatProvider>
+        <HashRouter>
+          <AppRoutes />
+        </HashRouter>
+      </ChatProvider>
     </GpfProvider>
   );
 }

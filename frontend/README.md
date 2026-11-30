@@ -9,6 +9,7 @@ Demonstração publicada: https://fcte-unb-eps6.github.io/gerente-de-projetos-do
 | Rota | Tela | O que faz |
 |---|---|---|
 | `#/` | Visão geral | Fases do ciclo de vida (só as transições permitidas), prazo, progresso, riscos, esforço, decisões pendentes e business case |
+| (todas) | Chat flutuante | Botão com o avatar do **Gepe** no canto da tela, também acessível pelo card "Abrir chat" da visão geral. A janela pode ser aberta, minimizada (barra com contador de mensagens novas, inclusive enquanto ele digita), fechada ou levada para a tela cheia, e a conversa é a mesma nos dois lugares. `Esc` minimiza. O estado da janela fica salvo no navegador |
 | `#/assistente` | Gerente digital | Chat com o gerente de projetos digital: prazo, riscos, atrasos, prioridades, orçamento, propostas e tarefas por responsável |
 | `#/kanban` | Kanban | Tarefas por status. Os cartões podem ser arrastados ou movidos pelo seletor, que também funciona no teclado. Tem filtro por responsável e criação de tarefa |
 | `#/gantt` | Gantt | Cronograma da reta final ou do projeto inteiro, com linhas de hoje e da entrega, marcos e tarefas atrasadas |
