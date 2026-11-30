@@ -24,7 +24,7 @@ export function FloatingChat() {
 
   if (windowState === 'closed') {
     return (
-      <button type="button" className="chat-launcher" onClick={() => setWindowState('open')} aria-label={`Conversar com ${ASSISTANT_NAME}, o gerente digital`}>
+      <button type="button" className="chat-launcher" onClick={() => setWindowState('open')} aria-label={`Conversar com ${ASSISTANT_NAME}, o gerente do futuro`}>
         <Avatar size={56} online />
         <span className="chat-launcher-label">Fale com o {ASSISTANT_NAME}</span>
         {unread > 0 && <span className="chat-unread" aria-label={`${unread} nova(s)`}>{unread}</span>}
@@ -39,7 +39,7 @@ export function FloatingChat() {
           <Avatar size={32} online />
           <span>
             <strong>{ASSISTANT_NAME}</strong>
-            <small>{busy ? 'digitando…' : unread > 0 ? `${unread} nova(s) mensagem(ns)` : 'gerente digital'}</small>
+            <small>{busy ? 'digitando…' : unread > 0 ? `${unread} nova(s) mensagem(ns)` : 'o gerente do futuro'}</small>
           </span>
         </button>
         <button type="button" className="icon-btn" onClick={() => setWindowState('closed')} aria-label="Fechar chat">
@@ -54,7 +54,7 @@ export function FloatingChat() {
       className="chat-window"
       role="dialog"
       aria-modal="false"
-      aria-label={`Chat com ${ASSISTANT_NAME}, o gerente de projetos digital`}
+      aria-label={`Chat com ${ASSISTANT_NAME}, o gerente do futuro`}
       onKeyDown={(e) => {
         if (e.key === 'Escape') setWindowState('minimized');
       }}
@@ -63,7 +63,7 @@ export function FloatingChat() {
         <Avatar size={40} online />
         <div className="chat-title">
           <strong>{ASSISTANT_NAME}</strong>
-          <small>Gerente de projetos digital · online</small>
+          <small>O gerente do futuro · online</small>
         </div>
         <div className="chat-actions">
           <button type="button" className="icon-btn" onClick={() => navigate('/assistente')} aria-label="Abrir em tela cheia" title="Tela cheia">

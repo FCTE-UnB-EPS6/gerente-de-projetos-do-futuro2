@@ -10,7 +10,7 @@ export function Assistant() {
   return (
     <div className="stack">
       <PageHead
-        title={`${ASSISTANT_NAME}, o gerente de projetos digital`}
+        title={`${ASSISTANT_NAME}, o gerente do futuro`}
         sub={
           source === 'api'
             ? 'Respostas do agente do backend. Ele sugere, você decide.'
