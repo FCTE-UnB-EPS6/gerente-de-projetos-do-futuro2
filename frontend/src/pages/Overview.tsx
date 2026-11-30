@@ -1,5 +1,7 @@
 import { useState } from 'react';
 import { Link } from 'react-router';
+import { Avatar } from '../chat/Avatar';
+import { ASSISTANT_NAME, useChat } from '../chat/ChatProvider';
 import { formatDate, ErrorBox, Loading, PageHead, RiskBadge, TaskBadge } from '../components/ui';
 import {
   PHASES,
@@ -21,6 +23,7 @@ export function Overview() {
   const project = useProject();
   const proposals = useProposals();
   const advance = useAdvancePhase();
+  const chat = useChat();
   const [phaseError, setPhaseError] = useState<string | null>(null);
 
   if (project.isPending) return <Loading />;
@@ -63,6 +66,19 @@ export function Overview() {
           </>
         }
       />
+
+      <section className="card assistant-cta" aria-labelledby="cta-gepe">
+        <Avatar size={56} online />
+        <div style={{ flex: '1 1 260px' }}>
+          <h2 id="cta-gepe">Fale com o {ASSISTANT_NAME}, seu gerente de projetos digital</h2>
+          <p className="small muted" style={{ margin: '4px 0 0' }}>
+            Pergunte se o prazo de {formatDate(p.deadline)} está de pé, o que priorizar hoje ou quais riscos pedem decisão.
+          </p>
+        </div>
+        <button type="button" className="btn" onClick={() => chat.setWindowState('open')}>
+          Abrir chat
+        </button>
+      </section>
 
       <section className="card" aria-labelledby="ciclo">
         <div className="row between">

@@ -1,4 +1,5 @@
 import { NavLink, Outlet } from 'react-router';
+import { FloatingChat } from '../chat/FloatingChat';
 import { useApi, useHealth, useProposals, useReset } from '../hooks/gpf';
 import { Icon } from './ui';
 
@@ -58,6 +59,7 @@ export function Layout() {
       <main className="main" id="conteudo">
         <Outlet />
       </main>
+      <FloatingChat />
     </div>
   );
 }
